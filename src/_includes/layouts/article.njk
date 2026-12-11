@@ -42,7 +42,7 @@ scriptPaths:
                   <b>Published:</b>
                   <br />
                   <time datetime='{{ page.date }}'>
-                    {{ page.date | utcDateTime }}
+                    {{ page.date | formatDateTime }}
                   </time>
                 </li>
               {%- endif -%}
@@ -52,7 +52,7 @@ scriptPaths:
                   <b>Last updated:</b>
                   <br />
                   <time datetime='{{ lastUpdateDate }}'>
-                    {{ lastUpdateDate | utcDateTime }}
+                    {{ lastUpdateDate | formatDateTime }}
                   </time>
                 </li>
               {%- endif -%}

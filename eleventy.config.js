@@ -38,7 +38,7 @@ export default async function (eleventyConfig) {
     return [...items].sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
   });
 
-  eleventyConfig.addFilter('utcDateTime', (date) => {
+  eleventyConfig.addFilter('formatDateTime', (date) => {
     const pattern = "yyyy MMMM dd | HH:mm:ss | 'UTC'";
     const zone = tz('UTC');
 
