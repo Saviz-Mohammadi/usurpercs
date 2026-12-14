@@ -1,10 +1,10 @@
 ---
 layout: 'layouts/base.njk'
 scriptPaths:
-  - /js/toc.js
+  - '/js/toc.js'
 ---
 
-{%- from 'macros/article_navigation.njk' import generateArticleNavigation -%}
+{%- from 'macros/article_utils.njk' import generateArticleNavigation -%}
 {%- if collections[targetTag] -%}
   {%- set navItems = collections[targetTag] | sortByOrder -%}
   {%- set previousItem = navItems | getPreviousCollectionItem -%}
@@ -80,6 +80,7 @@ scriptPaths:
           </div>
         </div>
       </section>
+      <!-- /Metadata ---------------------------------------------------------->
 
       <!-- TOC ---------------------------------------------------------------->
       <section id='toc-section' class='col-lg-3 col-12 order-lg-3'>
@@ -96,22 +97,18 @@ scriptPaths:
           </button>
           <div id='toc-collapse' class='collapse d-lg-block'>
             <nav aria-label='Table of contents'>
-              <ul
-                id='toc-nav'
-                class='nav nav-pills flex-column pt-3 pt-lg-0'
-              ></ul>
+              <ul id='toc-nav' class='nav flex-column pt-3 pt-lg-0'></ul>
             </nav>
           </div>
         </div>
       </section>
+      <!-- /TOC --------------------------------------------------------------->
 
       <!-- Content ------------------------------------------------------------>
       <section class='col-lg-6 col-12 order-lg-2 border-x-lg'>
-        {# NOTE (SAVIZ):
-          Only headings inside this wrapper appear in the TOC.
-        #}
         <div id='article-content'>{{ content | safe }}</div>
       </section>
+      <!-- /Content ----------------------------------------------------------->
     </div>
 
     {%- if navItems -%}

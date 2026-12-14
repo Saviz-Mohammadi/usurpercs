@@ -1,6 +1,6 @@
 {%- macro generateArticleNavigation(previousItem, nextItem, allUrl) -%}
   <nav
-    class='row row-cols-1 row-cols-lg-3 g-2 mt-5 pt-3 border-top'
+    class='row row-cols-1 row-cols-lg-3 g-2 mt-5 pt-5 border-top'
     aria-label='Article navigation'
   >
     {%- if previousItem -%}
@@ -39,4 +39,23 @@
       <div class='col d-none d-lg-block'></div>
     {%- endif -%}
   </nav>
+{%- endmacro -%}
+
+{%- macro generateReferencesAndResources(items) -%}
+  {%- set valid = [] -%}
+  {%- for item in items or [] -%}
+    {%- if item.label and item.url and item.url.startsWith("https://") -%}
+      {%- set valid = (valid.push(item), valid) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if valid.length -%}
+    <h1 class='mt-5'>References and Resources</h1>
+    <ul class='list-group'>
+      {%- for item in valid %}
+        <li class='list-group-item'>
+          <a href='{{ item.url | e }}' target='_blank' rel='noopener noreferrer'>{{ item.label | e }}</a>
+        </li>
+      {%- endfor %}
+    </ul>
+  {%- endif -%}
 {%- endmacro -%}

@@ -1,7 +1,6 @@
 // NOTE (SAVIZ):
 // This JavaScript file builds a table of contents (TOC) from every heading
-// (h1 to h6) that has an id, then uses Bootstrap's "ScrollSpy" to highlight the
-// section currently being read.
+// (h1 to h6) that has an id.
 //
 // Rationale: Eleventy's "Id Attribute" plugin does not generate a TOC
 // automatically.
@@ -18,7 +17,6 @@ const levelOf = (heading) => Number(heading.tagName[1]);
 export function buildToc() {
   // Collect the container element that the generated TOC links will be added
   // to.
-  // This element is also passed to "ScrollSpy" as its target.
   const navigation = document.querySelector('#toc-nav');
 
   // Collect the element to search for headings.
@@ -69,13 +67,6 @@ export function buildToc() {
     listItem.append(link);
 
     navigation.append(listItem);
-  }
-
-  // Enable Bootstrap's "ScrollSpy" on the body. As the user scrolls, it adds
-  // the "active" class to the TOC link that corresponds to the section
-  // currently in view.
-  if (window.bootstrap?.ScrollSpy) {
-    new window.bootstrap.ScrollSpy(document.body, { target: navigation });
   }
 }
 
