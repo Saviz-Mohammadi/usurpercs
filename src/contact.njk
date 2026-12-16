@@ -1,0 +1,278 @@
+---
+layout: 'layouts/base.njk'
+scriptPaths:
+  - '/js/form.js'
+title: 'Contact'
+---
+
+<!-- Contact-Form section ----------------------------------------------------->
+<section class='container-fluid mt-5'>
+  <div class='container'>
+    <div class='row justify-content-center align-items-center'>
+      <div class='col-lg-8'>
+        <h1 class='mb-3 text-center'>Contact Form</h1>
+        <p class='lead mb-5 text-mute text-center'>
+          Please use the contact form below to reach out, and the creator will do their best to get back to you as soon as possible. Fields marked with an asterisk (
+          <span class='text-danger'>*</span>
+          ) are mandatory and must be provided.
+        </p>
+
+        <form
+          id='contact-form'
+          class='needs-validation'
+          name='contact'
+          method='POST'
+          data-netlify='true'
+          netlify-honeypot='bot-field'
+          data-netlify-recaptcha='true'
+          novalidate
+        >
+          <!-- Full Name ------------------------------------------------------>
+          <div class='mb-3'>
+            <label class='form-label' for='full-name-input'>
+              Full Name
+              <span class='text-danger'>*</span>
+            </label>
+            <div class='input-group has-validation'>
+              <span id='addon-0' class='input-group-text'>
+                <i class='bi bi-person-fill'></i>
+                <span class='visually-hidden'>person-fill icon addon</span>
+              </span>
+              <input
+                id='full-name-input'
+                class='form-control'
+                type='text'
+                name='name'
+                placeholder='e.g. John Doe'
+                autocomplete='name'
+                aria-describedby='addon-0 full-name-validation-feedback'
+                required
+              />
+              <div id='full-name-validation-feedback' class='invalid-feedback'>
+                Please enter your full name.
+              </div>
+            </div>
+          </div>
+          <!-- /Full Name ----------------------------------------------------->
+
+          <!-- Email address -------------------------------------------------->
+          <div class='mb-3'>
+            <label class='form-label' for='email-address-input'>
+              Email address
+              <span class='text-danger'>*</span>
+            </label>
+            <div class='input-group has-validation'>
+              <span id='addon-1' class='input-group-text'>
+                <i class='bi bi-envelope-fill'></i>
+                <span class='visually-hidden'>envelope-fill icon addon</span>
+              </span>
+              <input
+                id='email-address-input'
+                class='form-control'
+                type='email'
+                name='email'
+                placeholder='e.g. email@example.com'
+                autocomplete='email'
+                aria-describedby='addon-1 email-address-validation-feedback'
+                required
+              />
+              <div
+                id='email-address-validation-feedback'
+                class='invalid-feedback'
+              >
+                Please enter a valid email address.
+              </div>
+            </div>
+          </div>
+          <!-- /Email address ------------------------------------------------->
+
+          <!-- Subject -------------------------------------------------------->
+          <div class='mb-3'>
+            <label class='form-label' for='subject-input'>
+              Subject
+              <span class='text-danger'>*</span>
+            </label>
+            <div class='input-group has-validation'>
+              <span id='addon-2' class='input-group-text'>
+                <i class='bi bi-tag-fill'></i>
+                <span class='visually-hidden'>tag-fill icon addon</span>
+              </span>
+              <input
+                id='subject-input'
+                class='form-control'
+                type='text'
+                name='subject'
+                placeholder='write a subject'
+                autocomplete='off'
+                maxlength='100'
+                aria-describedby='subject-help addon-2 subject-validation-feedback'
+                required
+              />
+              <div id='subject-validation-feedback' class='invalid-feedback'>
+                Please enter a subject.
+              </div>
+            </div>
+            <div id='subject-help' class='form-text'>
+              Subject must be 100 characters or less.
+            </div>
+          </div>
+          <!-- /Subject ------------------------------------------------------->
+
+          <!-- Message -------------------------------------------------------->
+          <div class='mb-5'>
+            <label class='form-label' for='message-input'>
+              Message
+              <span class='text-danger'>*</span>
+            </label>
+            <textarea
+              id='message-input'
+              class='form-control'
+              rows='7'
+              name='message'
+              placeholder='write a message'
+              autocomplete='off'
+              aria-describedby='message-help message-validation-feedback'
+              required
+            ></textarea>
+            <div id='message-validation-feedback' class='invalid-feedback'>
+              Please enter a message.
+            </div>
+            <div id='message-help' class='form-text'>
+              Please keep all communications professional and concise, and refrain from using inappropriate or offensive language. Thank you for your cooperation.
+            </div>
+          </div>
+          <!-- /Message ------------------------------------------------------->
+
+          <!-- Agreements ----------------------------------------------------->
+          <fieldset class='mb-5'>
+            <legend class='mb-3'>Agreements</legend>
+
+            <!-- Privacy Policy ----------------------------------------------->
+            <div class='form-check mb-2'>
+              <input
+                id='privacy-check'
+                class='form-check-input'
+                type='checkbox'
+                name='accept_privacy'
+                value='yes'
+                aria-describedby='privacy-validation-feedback'
+                required
+              />
+              <label class='form-check-label' for='privacy-check'>
+                I accept the
+                <a href='/privacy_policy/' target='_blank' rel='noopener'>
+                  Privacy Policy
+                </a>
+                <span class='text-danger'>*</span>
+              </label>
+              <div id='privacy-validation-feedback' class='invalid-feedback'>
+                You must accept the Privacy Policy.
+              </div>
+            </div>
+            <!-- /Privacy Policy ---------------------------------------------->
+
+            <!-- Terms of Service --------------------------------------------->
+            <div class='form-check mb-2'>
+              <input
+                id='terms-check'
+                class='form-check-input'
+                type='checkbox'
+                name='accept_terms'
+                value='yes'
+                aria-describedby='terms-validation-feedback'
+                required
+              />
+              <label class='form-check-label' for='terms-check'>
+                I accept the
+                <a href='/terms_of_service/' target='_blank' rel='noopener'>
+                  Terms of Service
+                </a>
+                <span class='text-danger'>*</span>
+              </label>
+              <div id='terms-validation-feedback' class='invalid-feedback'>
+                You must accept the Terms of Service.
+              </div>
+            </div>
+            <!-- /Terms of Service -------------------------------------------->
+
+            <!-- Disclaimer --------------------------------------------------->
+            <div class='form-check mb-2'>
+              <input
+                id='disclaimer-check'
+                class='form-check-input'
+                type='checkbox'
+                name='accept_disclaimer'
+                value='yes'
+                aria-describedby='disclaimer-validation-feedback'
+                required
+              />
+              <label class='form-check-label' for='disclaimer-check'>
+                I accept the
+                <a href='/disclaimer/' target='_blank' rel='noopener'>
+                  Disclaimer
+                </a>
+                <span class='text-danger'>*</span>
+              </label>
+              <div id='disclaimer-validation-feedback' class='invalid-feedback'>
+                You must accept the Disclaimer.
+              </div>
+            </div>
+            <!-- /Disclaimer -------------------------------------------------->
+
+            <!-- Consent ------------------------------------------------------>
+            <div class='form-check'>
+              <input
+                id='contact-consent-check'
+                class='form-check-input'
+                type='checkbox'
+                name='contact_consent'
+                value='yes'
+              />
+              <label class='form-check-label' for='contact-consent-check'>
+                I consent to being contacted
+              </label>
+            </div>
+            <!-- /Consent ----------------------------------------------------->
+          </fieldset>
+          <!-- /Agreements ---------------------------------------------------->
+
+          <!-- Honeypot ------------------------------------------------------->
+          <div class='d-none' aria-hidden='true'>
+            <label for='bot-field-input'>
+              Do not fill this out if you are human:
+            </label>
+            <input
+              id='bot-field-input'
+              type='text'
+              name='bot-field'
+              tabindex='-1'
+              autocomplete='off'
+            />
+          </div>
+          <!-- /Honeypot ------------------------------------------------------>
+
+          <!-- reCAPTCHA ------------------------------------------------------>
+          <div class='mb-5'>
+            <div data-netlify-recaptcha='true'></div>
+            <div id='recaptcha-validation-feedback' class='invalid-feedback'>
+              Please confirm that you are not a robot.
+            </div>
+          </div>
+          <!-- /reCAPTCHA ----------------------------------------------------->
+
+          <!-- Submit button -------------------------------------------------->
+          <div class='d-flex justify-content-center'>
+            <button
+              class='btn btn-lg btn-primary rounded-pill sz-3'
+              type='submit'
+            >
+              Submit
+            </button>
+          </div>
+          <!-- /Submit button ------------------------------------------------->
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /Contact-Form section ---------------------------------------------------->
