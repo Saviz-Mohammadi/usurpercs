@@ -6,7 +6,7 @@ export default [
   {
     id: '',
     class: '',
-    href: '#',
+    href: 'https://www.youtube.com/@UsurperCS',
     target: '_blank',
     rel: 'noopener',
     title: '',
@@ -15,7 +15,7 @@ export default [
   {
     id: '',
     class: '',
-    href: '#',
+    href: 'https://github.com/Saviz-Mohammadi/usurpercs',
     target: '_blank',
     rel: 'noopener',
     title: '',
@@ -24,7 +24,7 @@ export default [
   {
     id: '',
     class: '',
-    href: '#',
+    href: 'https://www.linkedin.com/in/saviz-mohammadi',
     target: '_blank',
     rel: 'noopener',
     title: '',
